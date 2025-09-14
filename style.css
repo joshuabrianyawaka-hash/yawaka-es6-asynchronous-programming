@@ -1,0 +1,251 @@
+/* ===== BASE STYLES ===== */
+:root {
+  --primary: #3498db;
+  --primary-dark: #2980b9;
+  --secondary: #2c3e50;
+  --accent: #e74c3c;
+  --light: #ecf0f1;
+  --dark: #2c3e50;
+  --gray: #95a5a6;
+  --light-gray: #f8f9fa;
+  --white: #ffffff;
+  --success: #27ae60;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--dark);
+  background-color: var(--light-gray);
+  padding: 20px;
+  font-size: 16px;
+}
+
+/* ===== LAYOUT ===== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* ===== HEADER ===== */
+header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h2 {
+  color: var(--secondary);
+  margin: 30px 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--primary);
+  font-weight: 600;
+}
+
+h3 {
+  color: var(--primary);
+  margin: 25px 0 15px;
+  font-weight: 600;
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  padding: 30px;
+  margin-bottom: 35px;
+  box-shadow: var(--box-shadow);
+  transition: var(--transition);
+}
+
+.section:hover {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== CODE BLOCKS ===== */
+.code {
+  background-color: var(--secondary);
+  color: var(--light);
+  padding: 20px;
+  border-radius: var(--border-radius);
+  overflow-x: auto;
+  margin: 20px 0;
+  font-family: 'Fira Code', 'Consolas', monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  border-left: 4px solid var(--primary);
+}
+
+/* ===== OUTPUT AREAS ===== */
+.output {
+  background-color: var(--light-gray);
+  border-left: 4px solid var(--primary);
+  padding: 20px;
+  margin-top: 25px;
+  border-radius: var(--border-radius);
+}
+
+/* ===== LISTS ===== */
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+li {
+  padding: 12px 15px;
+  border-bottom: 1px solid #eaeaea;
+  margin-bottom: 8px;
+  border-radius: var(--border-radius);
+  background-color: var(--light-gray);
+  transition: var(--transition);
+}
+
+li:hover {
+  background-color: #e8f4fc;
+  transform: translateX(5px);
+}
+
+/* ===== HIGHLIGHTS ===== */
+.highlight {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  margin-right: 12px;
+  margin-bottom: 12px;
+  transition: var(--transition);
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.btn:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== FLEX CONTAINERS ===== */
+.flex-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.card {
+  flex: 1;
+  min-width: 300px;
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  padding: 25px;
+  box-shadow: var(--box-shadow);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== RELATIONSHIP CARDS ===== */
+.relationship {
+  background-color: #e8f4fc;
+  padding: 18px;
+  border-radius: var(--border-radius);
+  margin-bottom: 18px;
+  border-left: 3px solid var(--primary);
+  transition: var(--transition);
+}
+
+.relationship:hover {
+  background-color: #d4e9f9;
+}
+
+/* ===== MISC ===== */
+.tab {
+  margin-left: 20px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  margin-top: 50px;
+  padding: 25px;
+  color: var(--gray);
+  border-top: 1px solid #eaeaea;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+  
+  h1 {
+    font-size: 2rem;
+  }
+  
+  .section {
+    padding: 20px;
+  }
+  
+  .flex-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .btn {
+    width: 100%;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+  
+  h2 {
+    font-size: 1.4rem;
+  }
+  
+  .code {
+    padding: 15px;
+    font-size: 0.8rem;
+  }
+}

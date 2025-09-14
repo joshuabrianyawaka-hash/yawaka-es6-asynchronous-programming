@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Management System using ES6 Classes and Asynchronous JavaScript">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Student Management System</h1>
+            <p>ES6 Classes & Asynchronous JavaScript Implementation</p>
+        </header>
+
+        <div class="section">
+            <h2>Part 1 – ES6 Classes</h2>
+            <div class="code">
+// Student Class
+class Student {
+    constructor(id, name, age, course) {
+        this.id = id;
+        this.name = name;
+        this.age = age;
+        this.course = course;
+    }
+    
+    introduce() {
+        return `Hi, my name is ${this.name}, I am ${this.age} years old, and I am enrolled in ${this.course}.`;
+    }
+}
+
+// Instructor Class
+class Instructor {
+    constructor(id, name, subject) {
+        this.id = id;
+        this.name = name;
+        this.subject = subject;
+    }
+    
+    teach() {
+        return `I am ${this.name} and I teach ${this.subject}.`;
+    }
+}
+            </div>
+            <div class="output" id="part1-output"></div>
+        </div>
+        
+        <div class="section">
+            <h2>Part 2 – Asynchronous JavaScript</h2>
+            <div class="code">
+// Using Promises
+function fetchDataWithPromises() {
+    return fetch('data/students.json')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Data fetched with Promises:', data);
+            return data;
+        })
+        .catch(error => {
+            console.error('Error fetching data with Promises:', error);
+        });
+}
+
+// Using Async/Await
+async function fetchDataWithAsyncAwait() {
+    try {
+        const response = await fetch('data/students.json');
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        const data = await response.json();
+        console.log('Data fetched with Async/Await:', data);
+        return data;
+    } catch (error) {
+        console.error('Error fetching data with Async/Await:', error);
+    }
+}
+            </div>
+            <button class="btn" onclick="fetchWithPromises()">Fetch with Promises</button>
+            <button class="btn" onclick="fetchWithAsyncAwait()">Fetch with Async/Await</button>
+            <div class="output" id="part2-output"></div>
+        </div>
+        
+        <div class="section">
+            <h2>Part 3 – Fetch API & Display Data</h2>
+            <div id="output">
+                <p>Data will be displayed here after fetching...</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Part 4 – Data Relationships</h2>
+            <div id="part4-output"></div>
+        </div>
+
+        <footer>
+            <p> @Joshuayawaka1233</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
